@@ -1,38 +1,31 @@
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
-*.iml
-*.ipr
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-### Mac OS ###
+# Do not submit weights, environments, full datasets or generated experiments.
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.pkl
+*.zip
+*.7z
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+*.class
+**/target/
+**/build/
+**/generated/
+**/.ultralytics/
+**/.idea/
+**/.vscode/
+datasets/
 .DS_Store
+Thumbs.db
+
+# Keep only the two report provenance records; ignore interactive experiment outputs.
+python_code/defense/results/*
+!python_code/defense/results/459aad2e35c541f3b2fb5bc1b34a467b/
+python_code/defense/results/459aad2e35c541f3b2fb5bc1b34a467b/*
+!python_code/defense/results/459aad2e35c541f3b2fb5bc1b34a467b/report.json
+!python_code/defense/results/00511c94f8344e25b8f7cbb4423bc16e/
+python_code/defense/results/00511c94f8344e25b8f7cbb4423bc16e/*
+!python_code/defense/results/00511c94f8344e25b8f7cbb4423bc16e/report.json

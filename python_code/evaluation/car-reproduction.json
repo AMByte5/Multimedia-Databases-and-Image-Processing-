@@ -1,0 +1,26 @@
+{
+  "target_class_id": 0,
+  "target_class_name": "person",
+  "source_detection": {
+    "class_id": 2,
+    "name": "car",
+    "confidence": 0.9467954039573669,
+    "xyxy": [
+      251.1606903076172,
+      222.9609375,
+      705.0462646484375,
+      388.97149658203125
+    ]
+  },
+  "target_confidence_before": 0.0,
+  "target_confidence_after": 0.558833122253418,
+  "required_target_confidence": 0.5,
+  "targeted_success": true,
+  "success_criterion": "target-class detection at IoU >= 0.5 with the original object",
+  "step_size": 2,
+  "gradient_steps": 3,
+  "max_pixel_change": 32,
+  "norm": "L-infinity in RGB levels",
+  "random_seed": 42,
+  "exact_pixel_match_to_submission": true
+}

@@ -1,0 +1,5 @@
+reportlab
+pypdf
+Pillow
+opencv-python
+imageio-ffmpeg

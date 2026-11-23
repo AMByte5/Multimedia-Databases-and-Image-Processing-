@@ -1,0 +1,19 @@
+{
+  "group": "G09",
+  "required_files_present": true,
+  "images": 6,
+  "raw_image_hashes_verified": true,
+  "video": {
+    "duration_seconds": 45,
+    "fps": 30,
+    "frames": 1350,
+    "width": 1920,
+    "height": 1080,
+    "audio": "source audio preserved"
+  },
+  "python_sources_parsed": 29,
+  "java_compiled_and_patch_executed": true,
+  "two_pgd_examples_reproduced_exactly": true,
+  "no_weights_or_dataset": true,
+  "recording_status": "Actual screen recording; source 47.133333 seconds retimed to 45."
+}

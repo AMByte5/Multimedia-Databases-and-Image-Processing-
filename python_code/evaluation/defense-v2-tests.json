@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "case": "car",
+      "algorithm": "PGDDefense",
+      "source_class": "car",
+      "before": 0.0,
+      "after": 0.955488920211792,
+      "changed": true,
+      "run": "dec02d308e9e4dfcb551dfd6c9d56ba6"
+    },
+    {
+      "case": "giraffe",
+      "algorithm": "PGDDefense",
+      "source_class": "giraffe",
+      "before": 0.0,
+      "after": 0.8312675952911377,
+      "changed": true,
+      "run": "6fa5839648834e8e93a6f58fe94bb2ca"
+    },
+    {
+      "case": "user_spsa",
+      "algorithm": "GridDefense",
+      "source_class": "dog",
+      "before": 0.0,
+      "after": 0.5667399168014526,
+      "changed": true,
+      "run": "031d54a5e65a4af2bc655655f9027488"
+    }
+  ],
+  "overlay_run": "5b2987b3bf9b40fb97a55b87c41febee",
+  "overlay_resolved_to_raw": true,
+  "known_original_preserved": true,
+  "unknown_not_flagged_and_processed": true,
+  "assess_only_explicit": true
+}

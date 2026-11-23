@@ -1,0 +1,17 @@
+{
+  "clean_images_preserved": 6,
+  "synthetic_normal_cases": 2,
+  "pgd_evaluation": {
+    "target_class_name": "person",
+    "source_class_name": "car",
+    "target_before": 0.558833122253418,
+    "target_after": 0.0,
+    "source_before": 0.0,
+    "source_after": 0.45199257135391235,
+    "threshold": 0.5,
+    "target_below_threshold": true,
+    "target_removed_by_defense": true,
+    "source_recovered_at_threshold": false,
+    "criterion": "same object location at IoU >= 0.5; confidence is not accuracy"
+  }
+}
