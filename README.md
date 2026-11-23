@@ -1,16 +1,17 @@
 # MultimediaDB_Section2_G09
 
 Targeted adversarial PGD against YOLOv8n and preprocessing defense.
-Section 2, Group 09. Prepared for local review before GitHub submission.
+Section 2, Group 09. The current code includes the multimedia database and CBIR workflow.
 
 ## Contents
 
 - java_code/: Java image perturbation baselines and build instructions.
 - python_code/: targeted PGD, other attack modules, defense web app, evaluation,
   reproducibility tools, numeric evidence, and report/video source scripts.
+- Group09_Presentation.pptx: seven main slides, four appendix slides and timed speaker notes.
 - report.pdf: methods, measured results, limitations, and reproduction instructions.
 - 45sec_video.mp4: exactly 45 seconds, actual screen demo with the source audio preserved.
-- images/: only the two raw original/attacked/repaired examples used in the report.
+- images/: two original/attacked/repaired examples plus five selected clean target references.
   No boxes, class labels or text are drawn on these image files.
 
 Scores in image filenames follow the requested format but are YOLO confidence,
@@ -18,6 +19,38 @@ not classification accuracy or mAP. Target and repair scores refer to detections
 overlapping the original object at IoU >= 0.5. Numeric precision is retained in
 python_code/evaluation/results.json. Both PGD repaired samples now recover the original class above 0.50. The actual
 screen demo is retimed from 47.13 seconds to 45 seconds, with source audio preserved.
+
+
+## Multimedia database and retrieval
+
+Start python_code/defense/app.py and open http://127.0.0.1:5000/lab.
+Click **Ingest demonstration collection** to create the local SQLite database and
+import the selected examples. You can also upload an image and optionally mark a
+verified clean image as a reference. The full dataset is not included.
+
+The collection supports text and image queries, status filters, diagnosis, target
+reference selection, targeted FGSM/PGD, restoration and lineage/audit inspection.
+The new diagnosis combines a CBIR/detector mismatch with blur stability or elevated
+high-frequency energy. It does not infer attack status from a filename.
+
+Measured evidence is in python_code/evaluation/full/: 12 attack trials, 28 filter
+trials, and an exploratory diagnosis test (7/8 attacks flagged, 0/7 clean originals
+falsely flagged). The same source scenes are reused; this is not held-out accuracy.
+PGD reached the target at epsilon 2/255 on the two selected examples. SSIM was
+0.9888 and 0.9937. One-step FGSM failed in the six tested targeted configurations.
+
+Run python_code/test_collection.py for the HTTP integration check and
+python_code/run_benchmark.py to repeat the 12 attack trials and epsilon-8 filter
+sweep. Generated files go under ignored python_code/generated/. Supply model
+weights locally before running model-based tests.
+
+**Deliverable status:** the PowerPoint and full JSON/CSV evidence describe the new
+workflow. report.pdf and 45sec_video.mp4 are the previous versions; their full
+database/CBIR and vertical-video revisions remain pending.
+
+AI assistance supported implementation, testing, documentation and presentation
+drafting. Numeric results were produced by local execution. Students must review
+and understand the implementation and its limitations.
 
 ## Running
 

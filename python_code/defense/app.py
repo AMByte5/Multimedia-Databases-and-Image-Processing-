@@ -11,11 +11,13 @@ import os
 import sys
 import traceback
 import uuid
+from functools import lru_cache
 
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urlparse, parse_qs
 
 from PIL import Image, ImageOps
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 
 from operations.AutoDefense import AutoDefense
@@ -48,7 +50,7 @@ MAX = 12 * 1024 * 1024
 def page(which, error=""):
 
     nav = (
-        '<a href="/attack">Attack</a>　'
+        '<a href="/lab">Collection</a>　<a href="/lab/search">Retrieve</a>　<a href="/attack">Attack</a>　'
         '<a href="/defense">Defense</a>'
     )
 
@@ -486,6 +488,7 @@ def load_attacks():
 # YOLO SCORER
 # =====================================
 
+@lru_cache(maxsize=1)
 def scorer():
 
     if not WEIGHTS.is_file():
@@ -770,6 +773,26 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
 
+        if self.path == "/":
+            self.send_response(302); self.send_header("Location", "/lab"); self.end_headers(); return
+        if self.path.startswith("/lab"):
+            from lab import web
+            try:
+                parts = urlparse(self.path).path.strip('/').split('/')
+                if len(parts) == 3 and parts[:2] == ['lab', 'image']:
+                    record = web.store().get(parts[2])
+                    return self.send(200, (web.store().files / record['path']).read_bytes(), 'image/png')
+                if len(parts) == 4 and parts[:2] == ['lab', 'artifact']:
+                    record = web.store().get(parts[2])
+                    if parts[3] not in {'sobel.png','laplacian.png','opened.png','closed.png'}:
+                        raise ValueError('Unknown intermediate image.')
+                    return self.send(200,(web.store().files/record['id']/parts[3]).read_bytes(),'image/png')
+                html = web.get(self.path, sys.modules[__name__])
+                if html is None: raise ValueError('Collection page not found.')
+                return self.send(200,html.encode(),'text/html; charset=utf-8')
+            except (ValueError, OSError) as error:
+                return self.send(400,web.layout('Unable to complete action','<p>'+escape(str(error))+'</p>').encode(),'text/html; charset=utf-8')
+
         p = unquote(
             urlparse(self.path).path
         )
@@ -841,6 +864,9 @@ class H(BaseHTTPRequestHandler):
             else None
         )
 
+        if path.startswith("/lab/"):
+            which = "lab"
+
         if not which:
 
             return self.send(
@@ -858,7 +884,7 @@ class H(BaseHTTPRequestHandler):
                 )
             )
 
-            if n <= 0 or n > MAX + 1024 * 1024:
+            if n < 0 or (n == 0 and which != 'lab') or n > MAX + 1024 * 1024:
 
                 raise ValueError(
                     "Upload exceeds the 12 MB limit."
@@ -869,6 +895,7 @@ class H(BaseHTTPRequestHandler):
                 ""
             )
 
+            body = self.rfile.read(n)
             msg = BytesParser(
                 policy=default
             ).parsebytes(
@@ -876,11 +903,13 @@ class H(BaseHTTPRequestHandler):
                 b"Content-Type: "
                 + content_type.encode()
                 + b"\r\nMIME-Version: 1.0\r\n\r\n"
-                + self.rfile.read(n)
+                + body
 
             )
 
             v = {}
+            if content_type.startswith('application/x-www-form-urlencoded'):
+                v = {key: values[-1] for key, values in parse_qs(body.decode('utf-8')).items()}
 
             for part in msg.iter_parts():
 
@@ -890,6 +919,7 @@ class H(BaseHTTPRequestHandler):
                 )
 
                 if k in {
+                    "id", "label", "trusted", "reference_id", "method", "pipeline",
                     "image",
                     "attack",
                     "epsilon",
@@ -908,10 +938,11 @@ class H(BaseHTTPRequestHandler):
                         else part.get_content().strip()
                     )
 
-            result = handle(
-                which,
-                v
-            )
+            if which == "lab":
+                from lab import web
+                result = web.post(path, v, sys.modules[__name__])
+            else:
+                result = handle(which, v)
 
             self.send(
                 200,
@@ -922,6 +953,10 @@ class H(BaseHTTPRequestHandler):
         except Exception as e:
 
             traceback.print_exc()
+
+            if which == "lab":
+                from lab import web
+                return self.send(400,web.layout("Unable to complete action","<p>"+escape(str(e))+"</p>").encode(),"text/html; charset=utf-8")
 
             self.send(
                 400,

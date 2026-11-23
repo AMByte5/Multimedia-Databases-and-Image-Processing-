@@ -1,0 +1,41 @@
+{
+  "exact_query_top1_accuracy": 1.0,
+  "protocol": "Exact-query sanity check only; not a held-out retrieval accuracy estimate.",
+  "queries": [
+    {
+      "label": "cow",
+      "top_label": "cow",
+      "distance": 0.0
+    },
+    {
+      "label": "zebra",
+      "top_label": "zebra",
+      "distance": 0.0
+    },
+    {
+      "label": "person",
+      "top_label": "person",
+      "distance": 0.0
+    },
+    {
+      "label": "dog",
+      "top_label": "dog",
+      "distance": 0.0
+    },
+    {
+      "label": "cat",
+      "top_label": "cat",
+      "distance": 0.0
+    },
+    {
+      "label": "giraffe",
+      "top_label": "giraffe",
+      "distance": 8.985818806508429e-05
+    },
+    {
+      "label": "car",
+      "top_label": "car",
+      "distance": 0.0
+    }
+  ]
+}

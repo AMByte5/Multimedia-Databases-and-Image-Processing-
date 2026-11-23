@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "label": "car",
+      "file": "car_0.95.png"
+    },
+    {
+      "label": "giraffe",
+      "file": "giraffe_0.88.png"
+    },
+    {
+      "label": "cat",
+      "file": "cat_0.76.png"
+    },
+    {
+      "label": "dog",
+      "file": "dog_0.86.png"
+    },
+    {
+      "label": "person",
+      "file": "person_0.54.png"
+    },
+    {
+      "label": "zebra",
+      "file": "zebra_0.96.png"
+    },
+    {
+      "label": "cow",
+      "file": "cow_0.81.png"
+    }
+  ],
+  "selection": "Seven user-provided examples for report and target-reference retrieval. Not the full image dataset."
+}

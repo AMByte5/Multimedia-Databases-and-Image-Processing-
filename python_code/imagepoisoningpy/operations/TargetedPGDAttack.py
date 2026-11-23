@@ -18,7 +18,8 @@ def box_iou(boxes, reference):
 
 class TargetedPGDAttack:
     def __init__(self, epsilon, iterations, scorer, seed=42,
-                 target_class=0, step_size=2.0, target_confidence=0.5):
+                 target_class=0, step_size=2.0, target_confidence=0.5,
+                 reference_rgb=None, random_start=True):
         if not 0 <= epsilon <= 255 or iterations < 1:
             raise ValueError('Invalid epsilon or iterations.')
         if not math.isfinite(step_size) or not 0 < step_size <= 64:
@@ -30,6 +31,7 @@ class TargetedPGDAttack:
         self.epsilon, self.iterations, self.scorer = epsilon, iterations, scorer
         self.seed, self.target_class = seed, target_class
         self.step_size, self.target_confidence = step_size, target_confidence
+        self.reference_rgb, self.random_start = reference_rgb, random_start
 
     def poisonImage(self, inputPath, outputPath, differencePath):
         original = AttackImageUtils.loadImage(inputPath)
@@ -88,8 +90,18 @@ class TargetedPGDAttack:
                 anchors = np.array([overlap.argmax()])
             anchors = torch.as_tensor(anchors, device=device)
 
+        guide = None
+        if self.reference_rgb is not None:
+            reference_tensor = torch.from_numpy(self.reference_rgb.copy()).permute(2, 0, 1)[None].to(device).float() / 255
+            reference_tensor = F.interpolate(reference_tensor, size=base.shape[-2:], mode='bilinear', align_corners=False)
+            with torch.no_grad():
+                reference_prediction = forward(reference_tensor)[0, 4:]
+                best_reference = reference_prediction[self.target_class].topk(min(20, reference_prediction.shape[1])).indices
+                guide = reference_prediction[:, best_reference].mean(dim=1).clamp_min(1e-6)
+                guide = guide / guide.sum()
+
         generator = torch.Generator(device=device).manual_seed(self.seed)
-        x = base + (torch.rand(base.shape, device=device, generator=generator) * 2 - 1) * eps
+        x = base + (torch.rand(base.shape, device=device, generator=generator) * 2 - 1) * eps if self.random_start else base.clone()
         x = torch.maximum(lower, torch.minimum(upper, x))
         best, best_score = original.copy(), before
         best_surrogate = -float('inf')
@@ -102,6 +114,9 @@ class TargetedPGDAttack:
             target = probabilities[self.target_class]
             others = torch.cat((probabilities[:self.target_class], probabilities[self.target_class + 1:]))
             objective = (target.log() + (1 - others.max(dim=0).values).log()).mean()
+            if guide is not None:
+                distribution = probabilities / probabilities.sum(dim=0, keepdim=True).clamp_min(1e-6)
+                objective = .7 * objective + .3 * (guide[:, None] * distribution.log()).sum(dim=0).mean()
             gradient, = torch.autograd.grad(objective, x)
             if not torch.isfinite(gradient).all():
                 raise RuntimeError('Non-finite PGD gradient.')
@@ -132,5 +147,7 @@ class TargetedPGDAttack:
             'step_size': self.step_size, 'gradient_steps': self.gradient_steps,
             'max_pixel_change': int(np.abs(best.astype(np.int16) - original.astype(np.int16)).max()),
             'norm': 'L-infinity in RGB levels', 'random_seed': self.seed,
+            'reference_guidance': 'target-class distribution distilled from selected reference' if guide is not None else 'class target only',
+            'random_start': self.random_start,
         }
         return best, queries

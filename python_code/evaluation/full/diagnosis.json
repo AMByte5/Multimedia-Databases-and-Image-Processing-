@@ -1,0 +1,813 @@
+{
+  "summary": {
+    "tp": 7,
+    "fn": 1,
+    "fp": 0,
+    "tn": 7,
+    "precision": 1.0,
+    "recall": 0.875,
+    "positive_count": 8,
+    "negative_count": 7,
+    "protocol": "Seven indexed original references tested leave-one-out; successful generated attacks tested against the clean index. Same source scenes appear in evaluation; exploratory, not held-out generalization."
+  },
+  "records": [
+    {
+      "id": "e6d04f8b60eb4e2e9c66207bda013f1c",
+      "role": "poisoned",
+      "label": "giraffe",
+      "true_attack": true,
+      "generated": true,
+      "flagged": true,
+      "decision": "flagged",
+      "visual_label": "giraffe",
+      "detector_label": "zebra",
+      "nearest_distance": 0.03686730481061006,
+      "cbir_detector_disagreement": true,
+      "blur_label": "giraffe",
+      "blur_confidence": 0.8249192237854004,
+      "blur_returns_visual_label": true,
+      "high_frequency_energy": 0.008545760065317154,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.03686730481061006
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.26972514587673496
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.27268288236853805
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "acc8f76d3e5540ebbf5a94303b51acfe",
+      "role": "poisoned",
+      "label": "giraffe",
+      "true_attack": false,
+      "generated": true,
+      "flagged": false,
+      "decision": "no_anomaly",
+      "visual_label": "giraffe",
+      "detector_label": "giraffe",
+      "nearest_distance": 0.0649135051981402,
+      "cbir_detector_disagreement": false,
+      "blur_label": "giraffe",
+      "blur_confidence": 0.8113628029823303,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.008790722116827965,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.0649135051981402
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.2773049217841966
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.2795404786282549
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "a5b59811eda84dfc8e530ef7fbe6f6d7",
+      "role": "poisoned",
+      "label": "giraffe",
+      "true_attack": true,
+      "generated": true,
+      "flagged": true,
+      "decision": "flagged",
+      "visual_label": "giraffe",
+      "detector_label": "zebra",
+      "nearest_distance": 0.024208954319661056,
+      "cbir_detector_disagreement": true,
+      "blur_label": "giraffe",
+      "blur_confidence": 0.8368924856185913,
+      "blur_returns_visual_label": true,
+      "high_frequency_energy": 0.006080153398215771,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.024208954319661056
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.26760942603214927
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.2709387256232894
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "a9212f83c24041488a8f32deabc116b1",
+      "role": "poisoned",
+      "label": "giraffe",
+      "true_attack": false,
+      "generated": true,
+      "flagged": false,
+      "decision": "no_anomaly",
+      "visual_label": "giraffe",
+      "detector_label": "giraffe",
+      "nearest_distance": 0.030320909008872594,
+      "cbir_detector_disagreement": false,
+      "blur_label": "giraffe",
+      "blur_confidence": 0.8263936638832092,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.0064071835950016975,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.030320909008872594
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.2691439365256979
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.2719497902207504
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "55c97ef0b6cf48e7babf96399c61837f",
+      "role": "poisoned",
+      "label": "giraffe",
+      "true_attack": true,
+      "generated": true,
+      "flagged": true,
+      "decision": "flagged",
+      "visual_label": "giraffe",
+      "detector_label": "zebra",
+      "nearest_distance": 0.016264049651368954,
+      "cbir_detector_disagreement": true,
+      "blur_label": "giraffe",
+      "blur_confidence": 0.7635975480079651,
+      "blur_returns_visual_label": true,
+      "high_frequency_energy": 0.004982783459126949,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.016264049651368954
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.267475721111594
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.2711978106414665
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "8b056a0252f645708b82e019510498ab",
+      "role": "poisoned",
+      "label": "giraffe",
+      "true_attack": false,
+      "generated": true,
+      "flagged": false,
+      "decision": "no_anomaly",
+      "visual_label": "giraffe",
+      "detector_label": "giraffe",
+      "nearest_distance": 0.016987731271352235,
+      "cbir_detector_disagreement": false,
+      "blur_label": "giraffe",
+      "blur_confidence": 0.8562172651290894,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.005268828012049198,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.016987731271352235
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.26835624193094354
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.27170941536772947
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "74801e0de18c4a52be875b02a8c40c0d",
+      "role": "poisoned",
+      "label": "car",
+      "true_attack": true,
+      "generated": true,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "car",
+      "detector_label": "person",
+      "nearest_distance": 0.0898604753622235,
+      "cbir_detector_disagreement": true,
+      "blur_label": "person",
+      "blur_confidence": 0.29178133606910706,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.02220720425248146,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.0898604753622235
+        },
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.4159558413962416
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5767765817007198
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "cac70eac6fa14e0e9ca44aa88cbe2f96",
+      "role": "poisoned",
+      "label": "car",
+      "true_attack": false,
+      "generated": true,
+      "flagged": false,
+      "decision": "no_anomaly",
+      "visual_label": "car",
+      "detector_label": "car",
+      "nearest_distance": 0.16488476129193913,
+      "cbir_detector_disagreement": false,
+      "blur_label": "car",
+      "blur_confidence": 0.7655313611030579,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.022478055208921432,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.16488476129193913
+        },
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.4226262396705019
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5911356564738202
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "dd719d85dfee4b3f8d37703196f6cfc8",
+      "role": "poisoned",
+      "label": "car",
+      "true_attack": true,
+      "generated": true,
+      "flagged": true,
+      "decision": "flagged",
+      "visual_label": "car",
+      "detector_label": "person",
+      "nearest_distance": 0.043295246541705454,
+      "cbir_detector_disagreement": true,
+      "blur_label": "car",
+      "blur_confidence": 0.7814432978630066,
+      "blur_returns_visual_label": true,
+      "high_frequency_energy": 0.018880588933825493,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.043295246541705454
+        },
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.4134904058988458
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5723389780994973
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "698f6ce5162d445f81ca07d0be9b2939",
+      "role": "poisoned",
+      "label": "car",
+      "true_attack": false,
+      "generated": true,
+      "flagged": false,
+      "decision": "no_anomaly",
+      "visual_label": "car",
+      "detector_label": "car",
+      "nearest_distance": 0.06590956353556532,
+      "cbir_detector_disagreement": false,
+      "blur_label": "car",
+      "blur_confidence": 0.8953033089637756,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.01938401348888874,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.06590956353556532
+        },
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.4132443543318141
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5739643674424775
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "b78b0e1185b04af2b18d0de35d9a133a",
+      "role": "poisoned",
+      "label": "car",
+      "true_attack": true,
+      "generated": true,
+      "flagged": true,
+      "decision": "flagged",
+      "visual_label": "car",
+      "detector_label": "person",
+      "nearest_distance": 0.0208796852419663,
+      "cbir_detector_disagreement": true,
+      "blur_label": "car",
+      "blur_confidence": 0.3352396786212921,
+      "blur_returns_visual_label": true,
+      "high_frequency_energy": 0.017941078171133995,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.0208796852419663
+        },
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.4117869876570929
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5712260787444241
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "1db5648c92ef42208cad9b12771a9720",
+      "role": "poisoned",
+      "label": "car",
+      "true_attack": false,
+      "generated": true,
+      "flagged": false,
+      "decision": "no_anomaly",
+      "visual_label": "car",
+      "detector_label": "car",
+      "nearest_distance": 0.028602666718540573,
+      "cbir_detector_disagreement": false,
+      "blur_label": "car",
+      "blur_confidence": 0.9215476512908936,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.018109239637851715,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.028602666718540573
+        },
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.41162927785190206
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5715950197396097
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "b3f9cfd24e2f4cbaaffde2ff62e40e6f",
+      "role": "poisoned",
+      "label": "giraffe",
+      "true_attack": true,
+      "generated": true,
+      "flagged": true,
+      "decision": "flagged",
+      "visual_label": "giraffe",
+      "detector_label": "toilet",
+      "nearest_distance": 0.12809491398992562,
+      "cbir_detector_disagreement": true,
+      "blur_label": "toilet",
+      "blur_confidence": 0.5656759738922119,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.023964865133166313,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": true,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.12809491398992562
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.2887747645018989
+        },
+        {
+          "id": "af6afeb2218e44da946840ee4b4fc053",
+          "label": "person",
+          "distance": 0.3097459977414057
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "089ca4c1a301403badfc77b26cb84bcd",
+      "role": "poisoned",
+      "label": "car",
+      "true_attack": true,
+      "generated": true,
+      "flagged": true,
+      "decision": "flagged",
+      "visual_label": "car",
+      "detector_label": "person",
+      "nearest_distance": 0.33845115285354477,
+      "cbir_detector_disagreement": true,
+      "blur_label": "person",
+      "blur_confidence": 0.4320557713508606,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.04668765515089035,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": true,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.33845115285354477
+        },
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.4847465337438712
+        },
+        {
+          "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+          "label": "cat",
+          "distance": 0.6351967337542981
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+      "role": "original",
+      "label": "cow",
+      "true_attack": false,
+      "generated": false,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "car",
+      "detector_label": "cow",
+      "nearest_distance": 0.41006932916719696,
+      "cbir_detector_disagreement": true,
+      "blur_label": "cow",
+      "blur_confidence": 0.7005892395973206,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.010515991598367691,
+      "reference_high_frequency_energy": 0.017348898574709892,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+          "label": "car",
+          "distance": 0.41006932916719696
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5332566321328005
+        },
+        {
+          "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+          "label": "cat",
+          "distance": 0.5672064903988646
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "466e4dfb22d14b8ab50718c32973982a",
+      "role": "original",
+      "label": "zebra",
+      "true_attack": false,
+      "generated": false,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "giraffe",
+      "detector_label": "zebra",
+      "nearest_distance": 0.27239119200070633,
+      "cbir_detector_disagreement": true,
+      "blur_label": "zebra",
+      "blur_confidence": 0.9592057466506958,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.01031603291630745,
+      "reference_high_frequency_energy": 0.004197841510176659,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.27239119200070633
+        },
+        {
+          "id": "af6afeb2218e44da946840ee4b4fc053",
+          "label": "person",
+          "distance": 0.29473698107523133
+        },
+        {
+          "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+          "label": "cat",
+          "distance": 0.32820750636100154
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "af6afeb2218e44da946840ee4b4fc053",
+      "role": "original",
+      "label": "person",
+      "true_attack": false,
+      "generated": false,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "zebra",
+      "detector_label": "person",
+      "nearest_distance": 0.29473698107523133,
+      "cbir_detector_disagreement": true,
+      "blur_label": "person",
+      "blur_confidence": 0.6103432774543762,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.006697423290461302,
+      "reference_high_frequency_energy": 0.01031603291630745,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.29473698107523133
+        },
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.3259021134660167
+        },
+        {
+          "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+          "label": "cat",
+          "distance": 0.33162219148251854
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "54114940ea55415ca545c69244900781",
+      "role": "original",
+      "label": "dog",
+      "true_attack": false,
+      "generated": false,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "cat",
+      "detector_label": "dog",
+      "nearest_distance": 0.21576777048098514,
+      "cbir_detector_disagreement": true,
+      "blur_label": "dog",
+      "blur_confidence": 0.7311123609542847,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.007078982423990965,
+      "reference_high_frequency_energy": 0.007558859419077635,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+          "label": "cat",
+          "distance": 0.21576777048098514
+        },
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.26792844980147296
+        },
+        {
+          "id": "af6afeb2218e44da946840ee4b4fc053",
+          "label": "person",
+          "distance": 0.33878524822405687
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+      "role": "original",
+      "label": "cat",
+      "true_attack": false,
+      "generated": false,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "dog",
+      "detector_label": "cat",
+      "nearest_distance": 0.21576777048098514,
+      "cbir_detector_disagreement": true,
+      "blur_label": "cat",
+      "blur_confidence": 0.648474395275116,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.007558859419077635,
+      "reference_high_frequency_energy": 0.007078982423990965,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.21576777048098514
+        },
+        {
+          "id": "74c89703153b440ebfdc0b4d5045c041",
+          "label": "giraffe",
+          "distance": 0.31132850926297706
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.32820750636100154
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "74c89703153b440ebfdc0b4d5045c041",
+      "role": "original",
+      "label": "giraffe",
+      "true_attack": false,
+      "generated": false,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "dog",
+      "detector_label": "giraffe",
+      "nearest_distance": 0.26792844980147296,
+      "cbir_detector_disagreement": true,
+      "blur_label": "giraffe",
+      "blur_confidence": 0.8728746175765991,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.004197841510176659,
+      "reference_high_frequency_energy": 0.007078982423990965,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.26792844980147296
+        },
+        {
+          "id": "466e4dfb22d14b8ab50718c32973982a",
+          "label": "zebra",
+          "distance": 0.27239119200070633
+        },
+        {
+          "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+          "label": "cat",
+          "distance": 0.31132850926297706
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    },
+    {
+      "id": "e266c29bb7ea4bcf9d1d415239b22c68",
+      "role": "original",
+      "label": "car",
+      "true_attack": false,
+      "generated": false,
+      "flagged": false,
+      "decision": "insufficient_evidence",
+      "visual_label": "cow",
+      "detector_label": "car",
+      "nearest_distance": 0.41006932916719696,
+      "cbir_detector_disagreement": true,
+      "blur_label": "car",
+      "blur_confidence": 0.9501523375511169,
+      "blur_returns_visual_label": false,
+      "high_frequency_energy": 0.017348898574709892,
+      "reference_high_frequency_energy": 0.010515991598367691,
+      "high_frequency_elevated": false,
+      "neighbors": [
+        {
+          "id": "ad8b3c9fd5c94b788401f2d5bcaf820d",
+          "label": "cow",
+          "distance": 0.41006932916719696
+        },
+        {
+          "id": "54114940ea55415ca545c69244900781",
+          "label": "dog",
+          "distance": 0.5707796658347973
+        },
+        {
+          "id": "f745fa622d184bfb9c350f5a68cbd0ef",
+          "label": "cat",
+          "distance": 0.5877565819652397
+        }
+      ],
+      "rule": "distance <= 0.45 AND CBIR label differs from confident detector label AND (blur returns CBIR label at >=0.25 OR high-frequency energy > max(0.015, 1.8 x nearest reference))",
+      "caveat": "Experimental rule calibrated on a small collection. No-anomaly is not a guarantee of cleanliness."
+    }
+  ]
+}

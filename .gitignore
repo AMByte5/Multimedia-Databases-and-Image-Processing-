@@ -29,3 +29,8 @@ python_code/defense/results/459aad2e35c541f3b2fb5bc1b34a467b/*
 !python_code/defense/results/00511c94f8344e25b8f7cbb4423bc16e/
 python_code/defense/results/00511c94f8344e25b8f7cbb4423bc16e/*
 !python_code/defense/results/00511c94f8344e25b8f7cbb4423bc16e/report.json
+
+python_code/data/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal

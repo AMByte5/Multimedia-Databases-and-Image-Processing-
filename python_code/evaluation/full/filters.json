@@ -1,0 +1,630 @@
+[
+  {
+    "source_label": "car",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "gaussian_0.6",
+    "source_before": 0.0,
+    "source_after": 0.0,
+    "recovered": false,
+    "ssim": 0.9131057378817127,
+    "psnr_db": 30.618508957627803,
+    "id": "9af658d118044d6599f5ba2ca8db7c41",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 3,
+        "sigma": 0.6
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "gaussian_1",
+    "source_before": 0.0,
+    "source_after": 0.08016116172075272,
+    "recovered": false,
+    "ssim": 0.8425650765836149,
+    "psnr_db": 26.593176256575866,
+    "id": "e4cbb17db8ec476599ed4de8653d9293",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 5,
+        "sigma": 1.0
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "gaussian_2",
+    "source_before": 0.0,
+    "source_after": 0.9268871545791626,
+    "recovered": true,
+    "ssim": 0.700542367607332,
+    "psnr_db": 23.572212862746674,
+    "id": "03c1b1e9426d40639c7128e7948a6424",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2.0
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "median_3",
+    "source_before": 0.0,
+    "source_after": 0.0,
+    "recovered": false,
+    "ssim": 0.825875496975898,
+    "psnr_db": 26.675869729385152,
+    "id": "929f13434a14434bb480426c68f995d9",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 3
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "median_5",
+    "source_before": 0.0,
+    "source_after": 0.791632354259491,
+    "recovered": true,
+    "ssim": 0.7343858507267412,
+    "psnr_db": 24.196993530277094,
+    "id": "64c0edc2f4934d2e918043ab4c15301f",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 5
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "jpeg_75",
+    "source_before": 0.0,
+    "source_after": 0.0,
+    "recovered": false,
+    "ssim": 0.9518165675659382,
+    "psnr_db": 37.994131389773095,
+    "id": "27122b19b8e34e52b598714b9f22da0a",
+    "filter_log": [
+      {
+        "operation": "JPEG recompression",
+        "quality": 75
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "contour",
+    "source_before": 0.0,
+    "source_after": 0.9242970943450928,
+    "recovered": true,
+    "ssim": 0.7123093553890709,
+    "psnr_db": 23.844225261582,
+    "id": "4fcad36e8f14437ebaa952a29758bb72",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2
+      },
+      {
+        "operation": "Sobel",
+        "kernel": 3,
+        "axes": "x,y",
+        "combination": "gradient magnitude"
+      },
+      {
+        "operation": "Laplacian",
+        "kernel": 3
+      },
+      {
+        "operation": "Threshold",
+        "percentile": 80,
+        "actual": 49.0
+      },
+      {
+        "operation": "Morphological opening",
+        "kernel": 3
+      },
+      {
+        "operation": "Morphological closing",
+        "kernel": 3
+      },
+      {
+        "operation": "Contour-guided detail fusion",
+        "weight": 0.1
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "gaussian_0.6",
+    "source_before": 0.22191844880580902,
+    "source_after": 0.5024268627166748,
+    "recovered": true,
+    "ssim": 0.9691958804105149,
+    "psnr_db": 34.82704053137547,
+    "id": "f55ddf68bc424c8ba770671a94273ac7",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 3,
+        "sigma": 0.6
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "gaussian_1",
+    "source_before": 0.22191844880580902,
+    "source_after": 0.8249192237854004,
+    "recovered": true,
+    "ssim": 0.9695716548073664,
+    "psnr_db": 31.133404020921837,
+    "id": "cf4143437b614b428e3c619423d03544",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 5,
+        "sigma": 1.0
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "gaussian_2",
+    "source_before": 0.22191844880580902,
+    "source_after": 0.8609413504600525,
+    "recovered": true,
+    "ssim": 0.9415548352292238,
+    "psnr_db": 27.02859116000981,
+    "id": "81e9a3df56e44660bfe0e25b54a6e1bd",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2.0
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "median_3",
+    "source_before": 0.22191844880580902,
+    "source_after": 0.7845193147659302,
+    "recovered": true,
+    "ssim": 0.9659211397364853,
+    "psnr_db": 33.23217961773098,
+    "id": "0b05b90637e7406a862e17737e2e836b",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 3
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "median_5",
+    "source_before": 0.22191844880580902,
+    "source_after": 0.8295720815658569,
+    "recovered": true,
+    "ssim": 0.9590493065362868,
+    "psnr_db": 29.454913944439404,
+    "id": "f11d673fcd3340c69647d2536604ec92",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 5
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "jpeg_75",
+    "source_before": 0.22191844880580902,
+    "source_after": 0.8663125038146973,
+    "recovered": true,
+    "ssim": 0.9818155684268309,
+    "psnr_db": 38.12809816516466,
+    "id": "9120c1b75f42480ca79fe252287ca5d3",
+    "filter_log": [
+      {
+        "operation": "JPEG recompression",
+        "quality": 75
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 8,
+    "attack": "pgd",
+    "pipeline": "contour",
+    "source_before": 0.22191844880580902,
+    "source_after": 0.858431339263916,
+    "recovered": true,
+    "ssim": 0.9474127556885851,
+    "psnr_db": 27.480066001060756,
+    "id": "d6573f29abf4436db82e098783772904",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2
+      },
+      {
+        "operation": "Sobel",
+        "kernel": 3,
+        "axes": "x,y",
+        "combination": "gradient magnitude"
+      },
+      {
+        "operation": "Laplacian",
+        "kernel": 3
+      },
+      {
+        "operation": "Threshold",
+        "percentile": 80,
+        "actual": 8
+      },
+      {
+        "operation": "Morphological opening",
+        "kernel": 3
+      },
+      {
+        "operation": "Morphological closing",
+        "kernel": 3
+      },
+      {
+        "operation": "Contour-guided detail fusion",
+        "weight": 0.1
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "gaussian_0.6",
+    "source_before": 0.0,
+    "source_after": 0.0,
+    "recovered": false,
+    "ssim": 0.9510309557535472,
+    "psnr_db": 31.235861769955346,
+    "id": "5e31c7fec90941d397f8d17c411585d4",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 3,
+        "sigma": 0.6
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "gaussian_1",
+    "source_before": 0.0,
+    "source_after": 0.3352396786212921,
+    "recovered": false,
+    "ssim": 0.8579022332178053,
+    "psnr_db": 26.711706994127407,
+    "id": "d02357ba44aa4694a78e6b0a3dab1c54",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 5,
+        "sigma": 1.0
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "gaussian_2",
+    "source_before": 0.0,
+    "source_after": 0.932569682598114,
+    "recovered": true,
+    "ssim": 0.7048809549967682,
+    "psnr_db": 23.600728778554902,
+    "id": "205a3887aa6549168b1c31bd982dbdc8",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2.0
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "median_3",
+    "source_before": 0.0,
+    "source_after": 0.09975273162126541,
+    "recovered": false,
+    "ssim": 0.8631456344764156,
+    "psnr_db": 26.923655974273668,
+    "id": "d7d0a7462fbf485bb9ae0466b37406b4",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 3
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "median_5",
+    "source_before": 0.0,
+    "source_after": 0.7024391889572144,
+    "recovered": true,
+    "ssim": 0.7511920108328026,
+    "psnr_db": 24.271994877425385,
+    "id": "812e26046faa4ab2b764d5efa0d057a0",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 5
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "jpeg_75",
+    "source_before": 0.0,
+    "source_after": 0.6924540996551514,
+    "recovered": true,
+    "ssim": 0.9904027889692539,
+    "psnr_db": 42.96044038810787,
+    "id": "60bc2a3b4a0a423898f360faf8b5ba40",
+    "filter_log": [
+      {
+        "operation": "JPEG recompression",
+        "quality": 75
+      }
+    ]
+  },
+  {
+    "source_label": "car",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "contour",
+    "source_before": 0.0,
+    "source_after": 0.9315916299819946,
+    "recovered": true,
+    "ssim": 0.7166829200867448,
+    "psnr_db": 23.875146223222885,
+    "id": "895c27fa6cbf44f3b2f342371e157cd9",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2
+      },
+      {
+        "operation": "Sobel",
+        "kernel": 3,
+        "axes": "x,y",
+        "combination": "gradient magnitude"
+      },
+      {
+        "operation": "Laplacian",
+        "kernel": 3
+      },
+      {
+        "operation": "Threshold",
+        "percentile": 80,
+        "actual": 49.0
+      },
+      {
+        "operation": "Morphological opening",
+        "kernel": 3
+      },
+      {
+        "operation": "Morphological closing",
+        "kernel": 3
+      },
+      {
+        "operation": "Contour-guided detail fusion",
+        "weight": 0.1
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "gaussian_0.6",
+    "source_before": 0.0,
+    "source_after": 0.0,
+    "recovered": false,
+    "ssim": 0.9898400263038405,
+    "psnr_db": 36.85794479878928,
+    "id": "602c1837daeb4896a465caf00f0004be",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 3,
+        "sigma": 0.6
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "gaussian_1",
+    "source_before": 0.0,
+    "source_after": 0.7635975480079651,
+    "recovered": true,
+    "ssim": 0.9779089535022469,
+    "psnr_db": 31.77614269753658,
+    "id": "1b64a30a8c374a87ae8c1b2fadbdeb1a",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 5,
+        "sigma": 1.0
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "gaussian_2",
+    "source_before": 0.0,
+    "source_after": 0.8673166036605835,
+    "recovered": true,
+    "ssim": 0.9441833999994756,
+    "psnr_db": 27.256196193191244,
+    "id": "832bc4579b07459796bbd7ef18a014be",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2.0
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "median_3",
+    "source_before": 0.0,
+    "source_after": 0.37769752740859985,
+    "recovered": false,
+    "ssim": 0.9845743031889232,
+    "psnr_db": 34.18137343765941,
+    "id": "4a2761075bdc4a84b2edd7def5d314bb",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 3
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "median_5",
+    "source_before": 0.0,
+    "source_after": 0.8227808475494385,
+    "recovered": true,
+    "ssim": 0.9663844011995116,
+    "psnr_db": 29.728218101642298,
+    "id": "fe8431c91e0146c595955827a4fc1d2c",
+    "filter_log": [
+      {
+        "operation": "MedianBlur",
+        "kernel": 5
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "jpeg_75",
+    "source_before": 0.0,
+    "source_after": 0.8666016459465027,
+    "recovered": true,
+    "ssim": 0.9962719334180824,
+    "psnr_db": 43.89286368718381,
+    "id": "1ccfbaec00314f4aad2f36affbda15dc",
+    "filter_log": [
+      {
+        "operation": "JPEG recompression",
+        "quality": 75
+      }
+    ]
+  },
+  {
+    "source_label": "giraffe",
+    "epsilon": 2,
+    "attack": "pgd",
+    "pipeline": "contour",
+    "source_before": 0.0,
+    "source_after": 0.8660737872123718,
+    "recovered": true,
+    "ssim": 0.9500418546906599,
+    "psnr_db": 27.734438468916487,
+    "id": "4322e798ea164c608464dc4722af5792",
+    "filter_log": [
+      {
+        "operation": "GaussianBlur",
+        "kernel": 9,
+        "sigma": 2
+      },
+      {
+        "operation": "Sobel",
+        "kernel": 3,
+        "axes": "x,y",
+        "combination": "gradient magnitude"
+      },
+      {
+        "operation": "Laplacian",
+        "kernel": 3
+      },
+      {
+        "operation": "Threshold",
+        "percentile": 80,
+        "actual": 8
+      },
+      {
+        "operation": "Morphological opening",
+        "kernel": 3
+      },
+      {
+        "operation": "Morphological closing",
+        "kernel": 3
+      },
+      {
+        "operation": "Contour-guided detail fusion",
+        "weight": 0.1
+      }
+    ]
+  }
+]
