@@ -58,13 +58,6 @@ See java_code/README.md and python_code/README.md. Java 21 and Python 3.12 were
 used. Model weights and virtual environments are intentionally excluded; supply
 YOLOv8n locally as explained in python_code/models/README.md.
 
-## Before pushing
-
-Repository: https://github.com/AMByte5/Multimedia-Databases-and-Image-Processing-
-The contents of this folder form the repository root; the submission group is G09. Review the report and video first.
-Do not add your full dataset or model weights. Invite JALAKL (jihad.alakl@ua.edu.lb)
-using GitHub repository access settings, then send the invitation link in Teams
-with your presentation request. This package does not send invitations or messages.
 
 Per the provided instructions: November 26 presentation requests were to be sent
 November 21; December 3 presentation requests are to be sent November 28, 2026.
