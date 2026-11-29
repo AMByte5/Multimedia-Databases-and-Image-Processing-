@@ -33,14 +33,6 @@ The objective is to demonstrate the relationship between image content,
 visual representations, database retrieval and the reliability of
 artificial intelligence models.
 
-## 2. Team
-
-**Section 2 — Group 09**
-
-| GitHub Account |
-|---|
-| [AMByte5](https://github.com/AMByte5) |
-| [AliHammoud165](https://github.com/AliHammoud165) |
 
 ## 3. Project Objectives
 
