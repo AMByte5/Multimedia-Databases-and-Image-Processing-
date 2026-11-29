@@ -1,4 +1,3 @@
-
 # Multimedia Databases & Image Processing
 
 ### Adversarial Image Analysis, Content-Based Retrieval and Image Restoration
@@ -33,6 +32,14 @@ The objective is to demonstrate the relationship between image content,
 visual representations, database retrieval and the reliability of
 artificial intelligence models.
 
+## 2. Project Scope
+
+The project focuses on integrating multimedia database management,
+computer vision, visual similarity retrieval and image restoration
+within a unified experimental platform.
+
+It provides a practical environment for studying image-processing
+techniques and evaluating the reliability of object-detection models.
 
 ## 3. Project Objectives
 
@@ -632,9 +639,10 @@ affect object-detection predictions while preserving substantial
 visual similarity, and how appropriate restoration techniques
 can recover the original object prediction in selected cases.
 
-By combining database technologies, computer vision and quantitative
-evaluation, the project provides a practical academic platform
-for studying the reliability and processing of multimedia information.
+By combining database technologies, computer vision, image processing
+and quantitative evaluation, this project provides a comprehensive
+academic platform for understanding multimedia information management
+and evaluating the reliability of artificial intelligence models.
 
 ## 14. References
 
